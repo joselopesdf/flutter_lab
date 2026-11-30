@@ -18,6 +18,7 @@
 4. **Arquitetura onde ajuda, não onde atrapalha.** Experiências de rendering, layout e animação ficam num único ficheiro. Funcionalidades com dados usam MVVM.
 5. **Um conceito só fica "dominado" com três provas:** implementaste sem ajuda, depuraste um bug nele e explicaste-o por palavras tuas.
 6. **Documentação oficial primeiro.** Tutoriais e cursos complementam, não substituem.
+   **Critério de conteúdo (2026-11-30):** só entra como matéria o que está na documentação oficial (Flutter, Dart, Android, Firebase) ou no Code With Andrea. Padrões de mercado fora disso (ex.: OWASP MASVS) entram apenas como **checklist de referência**, sem aprofundar.
 7. **Lab ≈ 80% do tempo, Scout App ≈ 20%.** No Scout App só entra o que já foi provado no Lab.
 
 ### Formato de cada experiência
@@ -261,7 +262,8 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - **Gestão de chaves e contas:** backup da keystore, Play App Signing, contas no nome do cliente (projetos para bancos/governo).
 - **Porta de saída:** a app do Lab publicada em testes internos com CI a correr testes em cada PR e crash reporting ativo.
 
-### M17 — Segurança mobile para bancos e governo *(2–3 semanas)*
+### M17 — Segurança mobile para bancos e governo *(2 semanas, obrigatório)*
+> Base: docs oficiais do Flutter (obfuscação, `--split-debug-info`), Firebase (security checklist, Security Rules, App Check, API keys), Android (Keystore, `FLAG_SECURE`) e artigos de segurança do Andrea (API keys no cliente vs servidor). MASVS só como checklist final.
 - **OWASP MASVS / MASTG:** o que cada categoria exige (armazenamento, criptografia, autenticação, rede, plataforma, código, resiliência).
 - Armazenamento seguro (Keystore/Keychain), dados sensíveis em memória, logs sem dados pessoais.
 - Rede: HTTPS, **certificate pinning**, proteção contra MITM.
@@ -270,17 +272,18 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - O cliente nunca é confiável: validação no servidor, App Check (Firebase), idempotência em pagamentos.
 - **Porta de saída:** checklist MASVS aplicada ao Lab, com cada ponto provado ou justificado.
 
-### M18 — Pagamentos e monetização *(1–2 semanas)*
+### M18 — Pagamentos e monetização *(1 semana)*
+> Base: codelab oficial *Adding in-app purchases to your Flutter app* + plugin oficial `in_app_purchase`.
 - In-App Purchases e subscrições (`in_app_purchase`, RevenueCat), validação no servidor, *entitlements*.
 - Pagamentos externos (Stripe e similares) e regras das lojas.
 - **Porta de saída:** paywall com subscrição de teste ativa e restaurável.
 
-### M19 — Multiplataforma *(1–2 semanas)*
+### M19 — Multiplataforma *(opcional — só se um cliente pedir)*
 - Flutter Web (renderizadores, SEO, limites) e desktop (Windows/macOS/Linux): quando faz sentido.
 - Código adaptativo por plataforma e por input; plugins com suporte parcial.
 - **Porta de saída:** o Lab a correr em web e desktop com layout adaptativo.
 
-### M20 — Expert e comunidade (caminho GDE) *(contínuo)*
+### M20 — Expert e comunidade (caminho GDE) *(contínuo, em paralelo com o curso — não bloqueia nada)*
 - Ler o código-fonte do Flutter; abrir issues bem documentadas; contribuir (docs, testes, um PR pequeno).
 - Publicar um pacote no pub.dev (com testes, exemplo, pontuação alta).
 - Artigos e talks **em inglês** (e português), mentoria, comunidade (Flutter Cabo Verde / lusófona).
