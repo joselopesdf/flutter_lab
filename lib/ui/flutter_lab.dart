@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../domain/models/startup_destination.dart';
 import 'intro/intro_screen.dart';
 
+import 'update/update_gate.dart';
+
 class FlutterLabApp extends StatelessWidget {
   const FlutterLabApp({super.key});
 
@@ -17,11 +19,15 @@ class FlutterLabApp extends StatelessWidget {
       ),
       home: IntroScreen(
         onLogoReady: WidgetsBinding.instance.allowFirstFrame,
-        destinationBuilder: (destination) => switch (destination) {
-          StartupDestination.onboarding =>
-          const _PlaceholderScreen(title: 'Onboarding'),
-          StartupDestination.home => const _PlaceholderScreen(title: 'Home'),
-        },
+
+        destinationBuilder: (destination) => UpdateGate(
+          child: switch (destination) {
+            StartupDestination.onboarding =>
+            const _PlaceholderScreen(title: 'Onboarding'),
+            StartupDestination.home => const _PlaceholderScreen(title: 'Home'),
+          },
+        ),
+
       ),
     );
   }
