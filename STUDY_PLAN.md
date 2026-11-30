@@ -68,7 +68,7 @@ lib/
 Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando a cumprires.
 
 ### M0 — Ambiente e ferramentas *(2–3 dias)*
-- `flutter doctor`, canais, versões, FVM (Flutter Version Manager): o que é e quando usar.
+- `flutter doctor`, canais, versões. (FVM foi movido para o M16, onde é usado ao atualizar o SDK.)
 - VS Code / Android Studio: debugger, breakpoints, hot reload vs hot restart vs full restart.
 - Emulador vs dispositivo real; modos debug / profile / release (JIT vs AOT).
 - Git: commits pequenos, branches, `.gitignore` de Flutter.
@@ -257,7 +257,7 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - iOS: certificados, provisioning, TestFlight (requer Mac ou CI macOS).
 - CI/CD: GitHub Actions (analyze + test + build), Codemagic como alternativa; versionamento semântico e `buildNumber`.
 - Crashlytics, Analytics, monitorização, feature flags/Remote Config, atualizações forçadas.
-- **Manutenção a longo prazo:** atualizar o SDK do Flutter (FVM), `flutter pub outdated`, ler changelogs e breaking changes, `dart fix`, migrações (ex.: `material_ui`), `targetSdk` anual exigido pela Play.
+- **Manutenção a longo prazo:** **FVM** (versão do Flutter por projeto, `.fvmrc` lido pela CI), atualizar o SDK do Flutter, `flutter pub outdated`, ler changelogs e breaking changes, `dart fix`, migrações (ex.: `material_ui`), `targetSdk` anual exigido pela Play.
 - **Gestão de chaves e contas:** backup da keystore, Play App Signing, contas no nome do cliente (projetos para bancos/governo).
 - **Porta de saída:** a app do Lab publicada em testes internos com CI a correr testes em cada PR e crash reporting ativo.
 

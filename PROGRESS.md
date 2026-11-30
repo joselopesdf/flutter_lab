@@ -8,7 +8,7 @@
 - **Projeto:** `C:\Users\josec\Desktop\flutter_lab` (pacote `flutter_lab`; Android `com.joseclaudino.flutter_lab`; iOS `com.joseclaudino.flutterLab`)
 - **Flutter / Dart:** 3.32.4 / SDK `^3.8.1`. **Desatualizado**: `flutter upgrade` por fazer.
 - **Git:** inicializado (commits de nome, ícone e splash).
-- **Módulo atual:** fechar pendentes do M0.5 (conclusões/teste da 5a, release `v2.0.2`, Etapa 6) → M0 completo (4 aulas) → M1. EX-001 fica `Em estudo` e é revisto no EX-002.
+- **Módulo atual:** M1 Dart a fundo, Aula 1 (tipos, null safety, final/const/late). Pendentes (não bloqueiam): conclusões da 5a e da Etapa 6, ver o Crashlytics, release `v2.0.2`, commit; M0 Aula 3 em estudo (reteste no aquecimento do M1); FVM → quando atualizar o SDK (M16); Git branches + `logcat` filtrado → M13/M15. EX-001 fica `Em estudo` e é revisto no EX-002.
 - **Próximo passo:** Etapa 5a (Remote Config + diálogo de atualização) → depois M0 completo → M1. Também → depois teste do EX-001 dentro do EX-002.
 - **Diagnóstico inicial:** por fazer (perguntas A1–C4)
 
@@ -82,3 +82,4 @@ Estados: `Não iniciado` · `Em estudo` · `Praticado` · `Dominado` · `Repetir
 - Decisão: avançar já para o M1. Pendentes registados: conclusões + teste da 5a, Etapa 6 (observabilidade), M0 (debugger é praticado dentro do M1).
 - Decisão revista: fazer tudo como deve ser — fechar o M0.5 e o M0 antes do M1.
 - Debugger no IntelliJ: reproduziu o arranque partido (throw antes do Firebase) → app presa no splash; corrigiu com try/catch; leu stack traces (primeiro frame com `flutter_lab`); usou Evaluate. Ainda sem fluência no fluxo de depuração → método "Over até ficar errado, depois Into" para praticar no M1.
+- Decisão: saltar FVM e Aula 4 do M0 por agora (não bloqueiam o M1). Aula 3 (hot reload/restart, JIT/AOT) teste ~35% → revisão dada; reteste no aquecimento do M1.
