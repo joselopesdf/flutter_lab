@@ -1,5 +1,8 @@
-
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+
+import '../core/logging/app_logger.dart';
 
 import '../domain/models/startup_destination.dart';
 import 'intro/intro_screen.dart';
@@ -43,7 +46,32 @@ class _PlaceholderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Center(child: Text(title)),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(title),
+            // TEMPORÁRIO (Etapa 6): botões para testar o logger e o Crashlytics.
+            if (kDebugMode) ...[
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: () {
+                  try {
+                    throw StateError('Teste: erro tratado (não fatal)');
+                  } catch (e, s) {
+                    AppLogger.error('TESTE', 'botão de erro', e, s);
+                  }
+                },
+                child: const Text('1. Erro não fatal'),
+              ),
+              ElevatedButton(
+                onPressed: () => FirebaseCrashlytics.instance.crash(),
+                child: const Text('2. Crash fatal'),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

@@ -84,6 +84,8 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - **Etapa 5 · Atualização obrigatória e opcional:**
   - (a) Mecanismo próprio: Remote Config com `min_supported_version` / `latest_version`, comparar versões, diálogo bloqueante vs dispensável. Funciona em qualquer canal e em iOS.
   - (b) Google Play In-App Updates: *immediate* (obrigatória) vs *flexible* (opcional). Só funciona com a app instalada pelo Google Play (testes internos servem; APK instalado à mão não).
+- **Etapa 6 · Observabilidade básica:** logger simples (em vez de `debugPrint` espalhados), Crashlytics com `FlutterError.onError` e `PlatformDispatcher.onError`, crash de teste; nunca registar dados pessoais. **Porta:** um crash forçado aparece na consola com versão, telemóvel e logs anteriores.
+- **Nota:** a Etapa 5b (In-App Updates) precisa de conta na Play Console (25 USD); fica adiada para o M16 se a conta ainda não existir.
 - **Atenção à Play Store:** contas pessoais criadas depois de 13/11/2023 precisam de um teste fechado com ≥12 testers durante 14 dias seguidos antes de pedirem acesso a produção. O *internal testing* não conta para esse requisito.
 - **Porta de saída:** abres um PR, a CI fica verde, fazes merge, e o telemóvel recebe a nova versão com o diálogo de atualização correto, sem passos manuais.
 

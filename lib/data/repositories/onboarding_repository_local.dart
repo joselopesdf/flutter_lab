@@ -13,7 +13,8 @@ class OnboardingRepositoryLocal implements OnboardingRepository {
   @override
   Future<bool> hasSeenOnboarding() async {
     // Regra do domínio: "nunca gravado" significa "ainda não viu".
-    return await _storage.getBool(_seenKey) ?? false;
+    final raw = await _storage.getBool(_seenKey);
+    return raw ?? false;
   }
 
   @override

@@ -8,7 +8,7 @@
 - **Projeto:** `C:\Users\josec\Desktop\flutter_lab` (pacote `flutter_lab`; Android `com.joseclaudino.flutter_lab`; iOS `com.joseclaudino.flutterLab`)
 - **Flutter / Dart:** 3.32.4 / SDK `^3.8.1`. **Desatualizado**: `flutter upgrade` por fazer.
 - **Git:** inicializado (commits de nome, ícone e splash).
-- **Módulo atual:** M0.5 Sprint 0: Etapa 5 (atualização obrigatória/opcional). EX-001 fica `Em estudo` e é revisto no EX-002.
+- **Módulo atual:** fechar pendentes do M0.5 (conclusões/teste da 5a, release `v2.0.2`, Etapa 6) → M0 completo (4 aulas) → M1. EX-001 fica `Em estudo` e é revisto no EX-002.
 - **Próximo passo:** Etapa 5a (Remote Config + diálogo de atualização) → depois M0 completo → M1. Também → depois teste do EX-001 dentro do EX-002.
 - **Diagnóstico inicial:** por fazer (perguntas A1–C4)
 
@@ -18,13 +18,15 @@ Estados: `Não iniciado` · `Em estudo` · `Praticado` · `Dominado` · `Repetir
 
 | Módulo | Tema | Estado | Provas (implementei / depurei / expliquei) | Notas |
 |---|---|---|---|---|
-| M0 | Ambiente, modos debug/profile/release | Não iniciado | ☐ ☐ ☐ | |
+| M0 | Ambiente, modos debug/profile/release | Em estudo | ☑ ☐ ☐ | Debugger: sabe o que faz cada comando (F7/F8/Shift+F8/F9, Evaluate, Frames); falta fluência no método. Praticar com um mini-exercício em cada aula do M1 |
 | M0.5 | Splash nativo | Em estudo | ☐ ☑ ☐ | Bug do Stack encontrado; teste no EX-002 |
 | M0.5 | Versionamento | Praticado | ☑ ☑ ☑ | Teste relâmpago 3/3 (100%). Viu INSTALL_FAILED_VERSION_DOWNGRADE na prática |
 | M0.5 | CI (GitHub Actions) | Em estudo | ☑ ☑ ☐ | CI verde (analyze+test+build+artifact). Depurou falha do Analyze (Flutter 3.32.4 local vs stable novo → versão fixada). Falta explicar reprodutibilidade por palavras próprias; aprofundar no M16 |
 | M0.5 | CD 4a: assinatura release na CI | Praticado | ☑ ☑ ☑ | 1.º teste ~55% → revisão → novo teste ~93%. Falta: fazer o backup encriptado da keystore numa pen |
 | M0.5 | CD 4b: Firebase App Distribution | Praticado | ☑ ☑ ☑ | Manual + CI automática; releases só com tags `v*` (versionName da tag). Teste 40% → revisão → reteste ~95%. Pendente: fazer a 1.ª release real com `git tag v2.0.2` |
-| M0.5 | Update obrigatório/opcional | Não iniciado | ☐ ☐ ☐ | |
+| M0.5 | 5a Update via Remote Config | Em estudo | ☑ ☐ ☐ | Firebase ligado (minSdk 24); UpdateService + UpdateGate; experiências A–E feitas (offline mantém último valor ativado). Falta: conclusões e teste |
+| M0.5 | 5b In-App Updates (Play) | Adiado | ☐ ☐ ☐ | Precisa de conta Play Console → M16 |
+| M0.5 | 6 Observabilidade básica | Em estudo | ☑ ☑ ☐ | AppLogger + Crashlytics (FlutterError.onError + platformDispatcher.onError); arranque à prova de falhas (try/catch no Firebase.initializeApp); UpdateService robusto. Falta: confirmar relatórios no Crashlytics + conclusões |
 | M1 | Dart: null safety, OOP, sealed, patterns | Não iniciado | ☐ ☐ ☐ | |
 | M1 | Dart: event loop, Future, Stream, Isolates | Não iniciado | ☐ ☐ ☐ | |
 | M2 | Widget / Element / RenderObject, rebuilds, keys | Não iniciado | ☐ ☐ ☐ | |
@@ -72,3 +74,11 @@ Estados: `Não iniciado` · `Em estudo` · `Praticado` · `Dominado` · `Repetir
 - Teste: 55% → revisão (Base64 não é cifragem; PRs não recebem a chave; backup) → reteste ~93% → aprovado.
 - Aula 4b (CD): projeto Firebase `flutter-lab` separado do ScoutPro; app registada (corrigido `om.` → `com.`); envio manual + instalação pelo App Tester ✅. Service account `github-ci-appdistribution` só com *Firebase App Distribution Admin* (não a do Admin SDK); secrets `FIREBASE_SERVICE_ACCOUNT` e `FIREBASE_APP_ID`; build number automático `100 + GITHUB_RUN_NUMBER`; release notes via `env:` (anti script injection). Run #6 tudo verde.
 - Releases só com tags `v*`: push normal = analyze/test/build (chave de debug, sem distribuir); tag = chave + versionName da tag + App Distribution. Teste da 4b aprovado no reteste.
+
+### 2026-11-30
+- Remote Config configurado; experiências A–E do aviso de atualização (opcional, obrigatório com PopScope/barrierDismissible, offline usa último valor ativado). Telemóvel de teste: Samsung Galaxy A12 (SM-A125F), gama baixa — útil para o M15.
+- Alerta do GitHub secret scanning sobre a API key do Firebase em `firebase_options.dart`: não é segredo (identifica o projeto); rever restrições da chave e fechar como false positive.
+- Objetivo da semana: fechar o M0.5 e o M0, e começar o M1.
+- Decisão: avançar já para o M1. Pendentes registados: conclusões + teste da 5a, Etapa 6 (observabilidade), M0 (debugger é praticado dentro do M1).
+- Decisão revista: fazer tudo como deve ser — fechar o M0.5 e o M0 antes do M1.
+- Debugger no IntelliJ: reproduziu o arranque partido (throw antes do Firebase) → app presa no splash; corrigiu com try/catch; leu stack traces (primeiro frame com `flutter_lab`); usou Evaluate. Ainda sem fluência no fluxo de depuração → método "Over até ficar errado, depois Into" para praticar no M1.
