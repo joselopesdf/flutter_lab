@@ -8,7 +8,7 @@
 - **Projeto:** `C:\Users\josec\Desktop\flutter_lab` (pacote `flutter_lab`; Android `com.joseclaudino.flutter_lab`; iOS `com.joseclaudino.flutterLab`)
 - **Flutter / Dart:** 3.32.4 / SDK `^3.8.1`. **Desatualizado**: `flutter upgrade` por fazer.
 - **Git:** inicializado (commits de nome, ícone e splash).
-- **Módulo atual:** M1 Dart a fundo, Aula 1 (tipos, null safety, final/const/late). Pendentes (não bloqueiam): conclusões da 5a e da Etapa 6, ver o Crashlytics, release `v2.0.2`, commit; M0 Aula 3 em estudo (reteste no aquecimento do M1); FVM → quando atualizar o SDK (M16); Git branches + `logcat` filtrado → M13/M15. EX-001 fica `Em estudo` e é revisto no EX-002.
+- **Módulo atual:** M1 Dart a fundo, Aula 13 (imutabilidade, ==/hashCode, copyWith) → depois porta de saída do M1 → M2. Aula 10 aprovada. Pendentes (não bloqueiam): conclusões da 5a e da Etapa 6, ver o Crashlytics, release `v2.0.2`, commit; M0 Aula 3 em estudo (reteste no aquecimento do M1); FVM → quando atualizar o SDK (M16); Git branches + `logcat` filtrado → M13/M15. EX-001 fica `Em estudo` e é revisto no EX-002.
 - **Próximo passo:** Etapa 5a (Remote Config + diálogo de atualização) → depois M0 completo → M1. Também → depois teste do EX-001 dentro do EX-002.
 - **Diagnóstico inicial:** por fazer (perguntas A1–C4)
 
@@ -83,3 +83,21 @@ Estados: `Não iniciado` · `Em estudo` · `Praticado` · `Dominado` · `Repetir
 - Decisão revista: fazer tudo como deve ser — fechar o M0.5 e o M0 antes do M1.
 - Debugger no IntelliJ: reproduziu o arranque partido (throw antes do Firebase) → app presa no splash; corrigiu com try/catch; leu stack traces (primeiro frame com `flutter_lab`); usou Evaluate. Ainda sem fluência no fluxo de depuração → método "Over até ficar errado, depois Into" para praticar no M1.
 - Decisão: saltar FVM e Aula 4 do M0 por agora (não bloqueiam o M1). Aula 3 (hot reload/restart, JIT/AOT) teste ~35% → revisão dada; reteste no aquecimento do M1.
+
+### 2026-12-01
+- Git profissional: branch `docs/readme`, PR #1, a CI apanhou `avoid_print` (exercício em `lib/`) antes de chegar à main; correção no branch; merge commit pelo GitHub; branch apagado; `git pull` + `git log --graph`. Lições: nunca trabalhar direto na main; merge antes de limpar.
+- README em inglês publicado (portfólio). M0 fechado (FVM → M16; logcat praticado). Início do M1.
+- M1 Aula 1 (tipos, null safety, final/const/late): `dart_lab/m1/` criado (excluído do analyzer). Teste ~70% → revisão → explicou final vs const por palavras próprias (correto) → desafio da ficha do jogador feito (tryParse, ??, promoção de tipo sem `!`, lista final com add, sub-18). Aprovado.
+- M1 Aula 2 (funções e closures): previu F1/G2/H1/I3 do contador; viu erro de compilação de scope (`jogo`) vs erro de execução; desafio do avaliador (fábrica de closures com parâmetros nomeados/required/default) → extremo 7.33, médio 6.83, defesa 6.71 calculado à mão. Dificuldade inicial: chamar parâmetros nomeados por posição. Teste 4/5 (faltou first-class) → aprovado.
+- M1 Aula 3 (coleções): 1.º teste ~30% (lazy e sort em lista const) → desafio de performance com 100 000 jogadores: lazy x3 = 300 000 avaliações/62 ms vs toList x1 = 100 000/20 ms. Explicou o lazy ("cozinhar de novo") e o [...plantel]..sort por palavras próprias → aprovado. Ligação: o lazy é um bug de performance real em build().
+- M1 Aula 4 (classes e construtores) ⭐: Player com const/named/redirecting/factory fromJson/static/getters; const vs final no assert (compilação vs execução); assert desaparece em release → throw para dados de fora; factory ≠ só singleton. Modelação (maior dificuldade): método dos 6 passos + dicionário frase→código; relações 1:N/N:N com ids; Avaliacao V1 → V2 por posição: enum Categoria com peso (técnica 0.5 > tática 0.3 > física 0.2, definições do analista), catálogo const por posição, construtor privado + factory criar que valida, notaFinal ponderada. Precisou de passos mais pequenos (o ficheiro grande assustou). Teste ~85% → aprovado. Pendente: juntar o defesa ao catálogo sem mexer na classe.
+- M1 Aula 5 (herança/abstract/interface/sealed): explicação + eventos de jogo em `aula05_sealed.dart`; percebeu a utilidade do sealed (estados impossíveis, dados próprios por estado, switch exaustivo; usado em BLoC). Experiência da Lesao não feita → praticar na Aula 8 (patterns). Praticado parcial.
+- M1 Aula 6 (mixins/extensions): percebeu o mixin (Favoritavel, SingleTickerProviderStateMixin); extension: dúvida sobre o `this` implícito esclarecida; escreveu uma extension com 2 erros (getter sem nome; chamar pelo nome da extension) → corrigido. Feito.
+- M1 Aula 7 (generics/enums): diz que já conhecia; percebeu melhor os enums com campos e os generics (Pagina<T>, T extends num). Sem prática feita → Praticado parcial. Pediu foco no que mais ajuda a entender Flutter → ordem do resto do M1 reorganizada (async primeiro).
+- Plano do resto do M1: Aulas 8, 9 e 11 em resumo (explicação clara); Isolates + EXP 2 movidos para o M15; foco em 10 (async) e 13 (imutabilidade) antes do M2.
+- M1 Aulas 8, 9 e 11 (resumo): records/patterns (destructuring no switch), Result<T> sealed (erro no tipo), Future vs Stream (+ cancel). 3/3 no teste de compreensão. Aprofundar no M7/M8/M10.
+
+### 2026-12-02
+- M1 Aula 10 (event loop/async) ⭐: widget passo a passo das filas (síncrono → microtasks → eventos). Previu A C F D B E e A X B Y C (confirmado com `dart run`). Mini app `lib/ui/lab/aula10_mounted_demo.dart` (`flutter run -t`): reproduziu `setState() called after dispose()` (ordem 1 → X → 2 → erro), leu o stack trace e corrigiu sozinho com `if (!mounted) return;` + log próprio. Teste de saída 2/5 (Future.value().then tratado como evento; await com delay zero; respostas incompletas) → revisão + tabela das filas → reteste: R1 completa (3 2 4 1 com filas), R2 justificada → aprovado.
+- Lições: o await pausa a função, não a app nem a cancela; nada do código Dart corre "em segundo plano" (quem espera é o sistema); depois de qualquer await num State, verificar `mounted` antes de setState/context/Navigator/SnackBar. Padrão a corrigir: responder a correr e saltar partes da pergunta (ordem, justificação).
+

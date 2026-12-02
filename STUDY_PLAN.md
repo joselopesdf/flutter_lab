@@ -98,9 +98,10 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - Records e patterns, `switch` exaustivo com `sealed`.
 - Exceções e o Result pattern.
 - **Event loop:** microtask queue vs event queue, `Future`, `async/await`, `Stream` (single vs broadcast), `StreamController`.
-- Isolates (`Isolate.run`), quando compensam.
+- (Isolates foram movidos para o M15, onde se medem os frames.)
 - Imutabilidade, igualdade (`==`/`hashCode`), `copyWith`.
-- **Experiências:** EXP ordem do event loop; EXP JSON pesado na main thread vs `Isolate.run` (medir frames perdidos).
+- **Experiências:** EXP ordem do event loop. (EXP do JSON pesado vs `Isolate.run` → M15.)
+- **Modo de estudo (2026-12-02):** Aulas 10 (async) e 13 (imutabilidade) completas; Aulas 8, 9 e 11 em formato de explicação/resumo, aprofundadas depois no Flutter (M7, M8, M10).
 - **Porta de saída:** prevês a ordem de execução de código assíncrono sem correr e modelas um domínio com `sealed` + patterns.
 
 ### M2 — Como o Flutter funciona por dentro *(1–2 semanas)*
@@ -247,6 +248,7 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - Shader jank, `RepaintBoundary`, `saveLayer`, opacidade/clip caros.
 - Startup time, tamanho do APK/AAB, `--analyze-size`.
 - Ler stack traces, `debugPrint`, logging estruturado, depurar em release.
+- **Isolates** (`Isolate.run`, sem memória partilhada, quando compensam) + **EXP:** JSON pesado na main thread vs `Isolate.run`, a medir os frames perdidos no Galaxy A12.
 - **Telemóveis fracos:** testar num Android de gama baixa, pouca RAM, rede lenta (throttling); memória de imagens; tempo de arranque a frio.
 - **Triagem de crashes:** ANRs, crashes nativos no `logcat`, *symbolication* de stack traces ofuscados (`--split-debug-info`), reproduzir um bug reportado por um utilizador.
 - **Método de diagnóstico:** sintoma → hipótese → medir → corrigir → provar com números → registar no `MAPA_SINTOMAS.md`.
