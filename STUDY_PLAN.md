@@ -117,6 +117,16 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - **Recursos:** vídeos "How Flutter Works" do pathway oficial; série *Decoding Flutter*.
 - **Porta de saída:** desenhas no papel as três árvores para um ecrã simples e explicas o que é reconstruído e o que é reutilizado.
 
+- **Auditoria 2026-12-02 (fonte oficial: pathway "How Flutter works", docs.flutter.dev/learn/pathway/how-flutter-works, 6 episódios + "Flutter architectural overview" + "Inside Flutter").** Tudo o que estava no plano tem fonte oficial. Acrescentado pela fonte: hit testing e semântica/acessibilidade (ep. 5), threads e Pigeon em introdução (ep. 6), reutilização de Elements e layout numa só passagem ("Inside Flutter"). Code With Andrea: sem artigo próprio sobre internals → no M2 a fonte é só a oficial; o Andrea entra no M7 (arquitetura/Riverpod).
+- **Aulas do M2 (ordem = episódios oficiais):**
+  1. Arquitetura em camadas + as 3 árvores (ep. 1 e 2). EXP: o State sobrevive quando o Widget é recriado.
+  2. Ciclo de vida do State, `setState`, `const` (ep. 3). EXP: contador de rebuilds; `const` medido.
+  3. Keys (blog oficial "Keys! What are they good for?" + GlobalKey em "Inside Flutter"). EXP: lista reordenável sem/com keys. Ligação: `ValueKey` usa `==`.
+  4. RenderObjectWidget e a vida de um RenderObject: layout, paint, hit testing, semântica (ep. 4 e 5). Ponte para o M3 (constraints).
+  5. Engine, embedders, threads, Impeller vs Skia, introdução a platform channels/Pigeon (ep. 6). EXP: confirmar o Impeller no Samsung A12.
+  6. `BuildContext` e `InheritedWidget` (API docs). EXP: `Theme.of(context)` com o context errado.
+  - Porta de saída (inalterada).
+
 ### M3 — Layout, constraints, responsividade e adaptabilidade *(2 semanas)*
 - "Constraints go down. Sizes go up. Parent sets position." (página oficial *Understanding constraints*).
 - Bounded vs unbounded, `Expanded`/`Flexible`, `Stack`/`Positioned`, `Wrap`, slivers.
@@ -152,6 +162,8 @@ Ordem recomendada. Cada módulo tem uma **porta de saída**: só avanças quando
 - **Porta de saída:** navegação com bottom tabs, sub-rotas e guard de autenticação.
 
 ### M7 — Estado: de `setState` a Riverpod *(3 semanas)*
+- **Dívida do M1 (obrigatória, 1.ª aula do M7):** imutabilidade, `==`/`hashCode` (Set vs List, colisões), `copyWith`; depois Freezed/Equatable. Sem isto não há porta de saída do M7.
+- **BLoC/Cubit (acrescentado 2026-12-03, pesquisa de 10 vagas):** aparece tantas vezes como o Riverpod (VGV, NinjaTrader, Valtech, Vivasoft). Fazer o mesmo ecrã em Riverpod e em Cubit/BLoC e comparar.
 - O mesmo ecrã com `setState` → `ValueNotifier`/`ChangeNotifier` → `InheritedWidget` → Riverpod. Comparar rebuilds e manutenção.
 - Riverpod (versão 3.x): `Provider`, `Notifier`, `AsyncNotifier`, `StreamNotifier`, families, `autoDispose` e keepAlive, `ref.watch`/`read`/`listen`, `select`, `AsyncValue`, overrides, `ProviderContainer` em testes.
 - Com e sem code generation: decidir conscientemente.
