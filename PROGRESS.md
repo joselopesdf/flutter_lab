@@ -8,7 +8,7 @@
 - **Projeto:** `C:\Users\josec\Desktop\flutter_lab` (pacote `flutter_lab`; Android `com.joseclaudino.flutter_lab`; iOS `com.joseclaudino.flutterLab`)
 - **Flutter / Dart:** 3.32.4 / SDK `^3.8.1`. **Desatualizado**: `flutter upgrade` por fazer.
 - **Git:** inicializado (commits de nome, ícone e splash).
-- **Módulo atual:** M1 Dart a fundo, Aula 13 (imutabilidade, ==/hashCode, copyWith) → depois porta de saída do M1 → M2. Aula 10 aprovada. Pendentes (não bloqueiam): conclusões da 5a e da Etapa 6, ver o Crashlytics, release `v2.0.2`, commit; M0 Aula 3 em estudo (reteste no aquecimento do M1); FVM → quando atualizar o SDK (M16); Git branches + `logcat` filtrado → M13/M15. EX-001 fica `Em estudo` e é revisto no EX-002.
+- **Módulo atual:** M2 Como o Flutter funciona por dentro (começa 2026-12-03 com auditoria do conteúdo vs docs.flutter.dev + Code With Andrea). M1 fechado com dívida: Aula 13 (==/hashCode/copyWith) teste relâmpago 1,5/3 → movida para o M7 (estado/Riverpod, com Freezed) como obrigatória; ValueKey no M2 usa ==. Pendentes (não bloqueiam): conclusões da 5a e da Etapa 6, ver o Crashlytics, release `v2.0.2`, commit; M0 Aula 3 em estudo (reteste no aquecimento do M1); FVM → quando atualizar o SDK (M16); Git branches + `logcat` filtrado → M13/M15. EX-001 fica `Em estudo` e é revisto no EX-002.
 - **Próximo passo:** Etapa 5a (Remote Config + diálogo de atualização) → depois M0 completo → M1. Também → depois teste do EX-001 dentro do EX-002.
 - **Diagnóstico inicial:** por fazer (perguntas A1–C4)
 
@@ -100,4 +100,20 @@ Estados: `Não iniciado` · `Em estudo` · `Praticado` · `Dominado` · `Repetir
 ### 2026-12-02
 - M1 Aula 10 (event loop/async) ⭐: widget passo a passo das filas (síncrono → microtasks → eventos). Previu A C F D B E e A X B Y C (confirmado com `dart run`). Mini app `lib/ui/lab/aula10_mounted_demo.dart` (`flutter run -t`): reproduziu `setState() called after dispose()` (ordem 1 → X → 2 → erro), leu o stack trace e corrigiu sozinho com `if (!mounted) return;` + log próprio. Teste de saída 2/5 (Future.value().then tratado como evento; await com delay zero; respostas incompletas) → revisão + tabela das filas → reteste: R1 completa (3 2 4 1 com filas), R2 justificada → aprovado.
 - Lições: o await pausa a função, não a app nem a cancela; nada do código Dart corre "em segundo plano" (quem espera é o sistema); depois de qualquer await num State, verificar `mounted` antes de setState/context/Navigator/SnackBar. Padrão a corrigir: responder a correr e saltar partes da pergunta (ordem, justificação).
+- M1 Aula 13 iniciada: passo 1 (identidade vs dados: a==b false, a==c true, Set/List contains false) corrido sem previsões. Parte A (só ==) e Parte B (hashCode) ficam para o aquecimento de amanhã (15 min), seguidas do teste relâmpago de saída do M1 → M2 (com auditoria do conteúdo do M2 contra docs.flutter.dev + Code With Andrea).
+- Pendentes de resposta: data da 1.ª candidatura (proposta: 31/03/2027) e 2 verificações concretas (performance + segurança) para rever código gerado por IA. TPC da semana: 10 vagas Flutter pleno (PT/remoto) → tabela de requisitos vs plano.
+- PR #2 (chore/m1-dart-lab) com merge: M1 guardado no GitHub.
+- Teste relâmpago Aula 13: 1,5/3 (Set vs List sem hashCode não percebido; colisões não respondido; final/consistência certo). Decisão do aluno: avançar para o M2; ==/hashCode/copyWith passam a item obrigatório no M7.
+
+### 2026-12-03
+- Compromissos: 1.ª candidatura OU ScoutPro em teste fechado até **2027-04-01**; estudo **≥ 2 h/dia**, alternando dia de lab / dia de ScoutPro (dia de Scout só aplica o que já passou no lab; termina com PR).
+- ScoutPro: nicho a decidir na sexta 2026-12-04 com dados (falar com 2 jogadores + validar à mão o "currículo de futebolista" com 5 jogadores). Hipótese atual: perfil + avaliação por posição + link partilhável; feed/assinaturas/gamificação só depois.
+- Pesquisa de 10 vagas (VGV, Valtech PT, ExpressVPN, NinjaTrader, Search26 Londres…): BLoC aparece tanto como Riverpod → propor BLoC no M7. Barreira real: 2–5 anos + app publicada.
+- M2 Aula 1 (3 árvores): frases iniciais → widget "renderiza" (errado: é planta imutável), element incompleto (guarda State + RenderObject; é o BuildContext), RenderObject certo (só RenderObjectWidgets criam render objects).
+
+### 2026-12-09
+- Pausa 2026-12-04 a 12-08 (motivo familiar). Retomado.
+- Pasta dart_lab/m1 apagada por engano (staged) → recuperada com `git restore --staged` + `git restore` graças ao PR #2.
+- M2 Aula 1 (3 árvores) ✅: viu o "How Flutter works" ep. 1–2. Previsões escritas ANTES de correr (P1 0, P2 initState, P3 3) → resultado ao contrário (P1 3 com didUpdateWidget; P3 0 com dispose/initState). Percebeu a regra `canUpdate` (runtimeType + key), initState vs didUpdateWidget vs dispose, e que ser "outro objeto widget" não interessa. Teste 2/3 → reteste com ValueKey 2/2 (justificação pedida 2x). Aprovado.
+- Hoje consigo: prever quando o State sobrevive ou morre num rebuild, e explicar porquê.
 
